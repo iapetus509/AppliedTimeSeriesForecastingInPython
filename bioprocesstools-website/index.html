@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Bioprocess &amp; Cell Culture Tools | Calculators for Fermentation Scientists</title>
+<meta name="description" content="Free online calculators and trackers for fermentation, cell culture, and bioprocess engineers. Fed-batch, scale-up, kLa/OTR, growth tracking, DOE and more. No sign-up required.">
+<style>
+  :root {
+    --ink: #0f2e2a;
+    --ink-soft: #3d5a55;
+    --teal: #0e7c6b;
+    --teal-dark: #0a5c50;
+    --teal-ghost: #e6f4f1;
+    --amber: #f0a92e;
+    --bg: #ffffff;
+    --bg-alt: #f4f8f7;
+    --line: #dce8e5;
+    --radius: 14px;
+    --shadow: 0 8px 30px rgba(15, 46, 42, .08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+  a { color: var(--teal); text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--teal), #14a893);
+    display: grid; place-items: center; color: #fff; font-size: 1.05rem;
+  }
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+  .nav-links a { color: var(--ink-soft); font-size: .95rem; font-weight: 500; }
+  .nav-links a:hover { color: var(--teal); }
+  .btn {
+    display: inline-block; padding: 11px 22px; border-radius: 999px;
+    font-weight: 600; font-size: .95rem; border: none; cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--teal); color: #fff; box-shadow: 0 4px 14px rgba(14,124,107,.35); }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-ghost { background: var(--teal-ghost); color: var(--teal-dark); }
+  .nav-toggle { display: none; background: none; border: none; font-size: 1.6rem; color: var(--ink); cursor: pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(20,168,147,.16), transparent 60%),
+      radial-gradient(800px 420px at 0% 110%, rgba(240,169,46,.10), transparent 60%),
+      var(--bg-alt);
+    padding: 84px 0 72px;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .eyebrow {
+    display: inline-block; background: var(--teal-ghost); color: var(--teal-dark);
+    font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); margin-bottom: 18px; }
+  .hero h1 em { font-style: normal; color: var(--teal); }
+  .hero p.lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 34em; margin-bottom: 28px; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 30px; }
+  .hero-points { display: flex; gap: 22px; flex-wrap: wrap; color: var(--ink-soft); font-size: .92rem; font-weight: 500; }
+  .hero-points span::before { content: "✓ "; color: var(--teal); font-weight: 700; }
+
+  /* Quick calculator card */
+  .quickcalc {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 26px;
+  }
+  .quickcalc h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .quickcalc .sub { font-size: .85rem; color: var(--ink-soft); margin-bottom: 18px; }
+  .qc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .qc-field label { display: block; font-size: .78rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+  .qc-field input {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+    font-size: .95rem; color: var(--ink);
+  }
+  .qc-field input:focus { outline: 2px solid var(--teal); border-color: transparent; }
+  .qc-result {
+    margin-top: 14px; background: var(--teal-ghost); border-radius: 10px;
+    padding: 14px 16px; font-size: .95rem; color: var(--teal-dark); min-height: 3.2em;
+  }
+  .qc-result strong { font-size: 1.15rem; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 78px 0; }
+  .section-head { max-width: 620px; margin-bottom: 44px; }
+  .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
+  .section-head p { color: var(--ink-soft); font-size: 1.05rem; }
+
+  /* Tools grid */
+  .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .tool-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px 22px; transition: box-shadow .15s ease, transform .15s ease;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .tool-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .tool-icon { font-size: 1.7rem; }
+  .tool-card h3 { font-size: 1.02rem; }
+  .tool-card p { font-size: .88rem; color: var(--ink-soft); flex: 1; }
+  .tool-tag {
+    align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--teal-dark); background: var(--teal-ghost);
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .tool-tag.amber { color: #8a5a00; background: #fdf1da; }
+  .tool-link { font-size: .88rem; font-weight: 600; }
+  .tool-link::after { content: " →"; }
+
+  /* Why section */
+  .why { background: var(--bg-alt); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .why-item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; }
+  .why-item .num {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--teal);
+    color: #fff; font-weight: 700; display: grid; place-items: center; margin-bottom: 16px;
+  }
+  .why-item h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .why-item p { font-size: .92rem; color: var(--ink-soft); }
+
+  /* Guides */
+  .guides-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .guide-card {
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    background: #fff; transition: box-shadow .15s ease; color: var(--ink); display: block;
+  }
+  .guide-card:hover { box-shadow: var(--shadow); }
+  .guide-banner { height: 96px; display: grid; place-items: center; font-size: 2rem; color: #fff; }
+  .g1 { background: linear-gradient(120deg, #0e7c6b, #14a893); }
+  .g2 { background: linear-gradient(120deg, #14577c, #1f8ab0); }
+  .g3 { background: linear-gradient(120deg, #8a5a00, #f0a92e); }
+  .guide-body { padding: 20px 22px; }
+  .guide-body .kicker { font-size: .75rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--teal-dark); }
+  .guide-body h3 { font-size: 1rem; margin: 6px 0 8px; }
+  .guide-body p { font-size: .88rem; color: var(--ink-soft); }
+
+  /* Subscribe */
+  .subscribe {
+    background: linear-gradient(135deg, var(--ink) 0%, #123f38 60%, var(--teal-dark) 100%);
+    color: #fff;
+  }
+  .subscribe-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+  .subscribe h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 14px; }
+  .subscribe p { color: #cfe5e0; margin-bottom: 30px; font-size: 1.05rem; }
+  .sub-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .sub-form input[type="email"] {
+    flex: 1 1 300px; max-width: 380px; padding: 14px 18px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1);
+    color: #fff; font-size: 1rem;
+  }
+  .sub-form input[type="email"]::placeholder { color: #9fc4bd; }
+  .sub-form input[type="email"]:focus { outline: 2px solid var(--amber); }
+  .sub-form .btn-primary { background: var(--amber); color: var(--ink); box-shadow: 0 4px 14px rgba(240,169,46,.4); }
+  .sub-form .btn-primary:hover { background: #ffbe4d; }
+  .sub-note { margin-top: 18px; font-size: .85rem; color: #9fc4bd; }
+  .sub-msg { margin-top: 18px; font-weight: 600; min-height: 1.5em; }
+  .sub-msg.ok { color: #7de8c9; }
+  .sub-msg.err { color: #ffb3a1; }
+
+  /* Footer */
+  footer { padding: 44px 0; border-top: 1px solid var(--line); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .foot .logo { font-size: 1rem; }
+  .foot-links { display: flex; gap: 22px; font-size: .9rem; }
+  .foot-links a { color: var(--ink-soft); }
+  .foot-links a:hover { color: var(--teal); }
+  .foot p { font-size: .85rem; color: var(--ink-soft); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid, .guides-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .nav-links {
+      display: none; position: absolute; top: 64px; left: 0; right: 0;
+      background: #fff; border-bottom: 1px solid var(--line);
+      flex-direction: column; padding: 18px 24px; gap: 16px; align-items: flex-start;
+    }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: block; }
+    .tools-grid { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark">⚗</span> BioProcess Tools
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#tools">Tools</a>
+      <a href="#why">Why us</a>
+      <a href="#guides">Guides</a>
+      <a href="#subscribe" class="btn btn-primary" style="padding:9px 20px;">Subscribe</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Built by scientists, for scientists</span>
+        <h1>Free bioprocess &amp; cell culture tools that <em>replace your Excel sheets</em></h1>
+        <p class="lede">
+          Purpose-built online calculators and trackers for fermentation, cell culture,
+          and bioprocess engineers — fed-batch feed schedules, bioreactor scale-up,
+          kLa/OTR estimation, growth tracking, DOE design and more. They work right
+          on your phone at the bench.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#tools">Browse the tools</a>
+          <a class="btn btn-ghost" href="#subscribe">Get updates</a>
+        </div>
+        <div class="hero-points">
+          <span>100% free</span>
+          <span>No sign-up required</span>
+          <span>Vendor-neutral</span>
+          <span>Mobile-friendly</span>
+        </div>
+      </div>
+
+      <!-- Working quick calculator -->
+      <div class="quickcalc">
+        <h3>Quick dilution calculator</h3>
+        <div class="sub">C₁V₁ = C₂V₂ — leave the value you want solved blank</div>
+        <div class="qc-row">
+          <div class="qc-field">
+            <label for="c1">Stock conc. (C₁)</label>
+            <input id="c1" type="number" step="any" placeholder="e.g. 10">
+          </div>
+          <div class="qc-field">
+            <label for="v1">Stock volume (V₁)</label>
+            <input id="v1" type="number" step="any" placeholder="?">
+          </div>
+        </div>
+        <div class="qc-row">
+          <div class="qc-field">
+            <label for="c2">Final conc. (C₂)</label>
+            <input id="c2" type="number" step="any" placeholder="e.g. 1">
+          </div>
+          <div class="qc-field">
+            <label for="v2">Final volume (V₂)</label>
+            <input id="v2" type="number" step="any" placeholder="e.g. 500">
+          </div>
+        </div>
+        <div class="qc-result" id="qcResult">Fill in any three values — the fourth is computed automatically.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The toolbox</h2>
+        <p>Calculators, trackers, and optimizers designed around how bioprocess work actually happens — no scattered spreadsheets, no license fees.</p>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-icon">🧫</div>
+          <span class="tool-tag">Fermentation</span>
+          <h3>Fed-Batch Calculator</h3>
+          <p>Exponential, linear, and µ-based feed rate control. Computes a full feed schedule from your kinetics, with presets for E. coli, CHO, and Pichia.</p>
+          <a class="tool-link" href="#subscribe">Open tool</a>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">🏭</div>
+          <span class="tool-tag">Scale-up</span>
+          <h3>Bioreactor Scale-Up</h3>
+          <p>Scale by constant kLa, P/V, tip speed, Reynolds number, OTR, or mixing time. Vessel presets from 0.25 L bench scale to 10,000 L production.</p>
+          <a class="tool-link" href="#subscribe">Open tool</a>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">💨</div>
+          <span class="tool-tag">Mass transfer</span>
+          <h3>kLa / OTR Estimator</h3>
+          <p>Enter vessel type, dimensions, and operating conditions to estimate kLa and OTR — and check whether your setup can meet the culture's oxygen demand.</p>
+          <a class="tool-link" href="#subscribe">Open tool</a>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">📈</div>
+          <span class="tool-tag">Cell culture</span>
+          <h3>Cell Growth Tracker</h3>
+          <p>Multi-count growth tracking with charts: viable cell density, viability %, doubling time, and a passage planner with vessel and organism presets.</p>
+          <a class="tool-link" href="#subscribe">Open tool</a>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">🔬</div>
+          <span class="tool-tag">Cell culture</span>
+          <h3>Hemocytometer Counter</h3>
+          <p>Visual grid input for cell counting — get VCD and viability without a calculator in one hand and a tally clicker in the other.</p>
+          <a class="tool-link" href="#subscribe">Open tool</a>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">🧪</div>
+          <span class="tool-tag">Chemistry</span>
+          <h3>Dilution &amp; Buffer Calcs</h3>
+          <p>Stock solution prep, C₁V₁ = C₂V₂, Henderson–Hasselbalch pH buffers, serial dilution planning, and common recipes for PBS, Tris, and HEPES.</p>
+          <a class="tool-link" href="#subscribe">Open tool</a>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">🎯</div>
+          <span class="tool-tag amber">DOE Pro</span>
+          <h3>DOE Designer</h3>
+          <p>Browser-based design of experiments for media and process optimization: Full/Fractional Factorial, Plackett–Burman, CCD, Box–Behnken, and Definitive Screening — with results in plain language.</p>
+          <a class="tool-link" href="#subscribe">Open tool</a>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">⚖️</div>
+          <span class="tool-tag amber">Reviews</span>
+          <h3>Sensor &amp; Vendor Comparisons</h3>
+          <p>Independent, vendor-neutral side-by-side comparisons of sensors and single-use equipment — written by people who actually run bioreactors.</p>
+          <a class="tool-link" href="#subscribe">Open tool</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Why engineers use these tools</h2>
+        <p>Every tool starts from a real problem at the bench — not a textbook exercise.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="num">1</div>
+          <h3>Built by bioprocess engineers</h3>
+          <p>Each calculator encodes the equations and rules of thumb practitioners actually use, with sensible defaults and organism-specific presets.</p>
+        </div>
+        <div class="why-item">
+          <div class="num">2</div>
+          <h3>Replaces scattered spreadsheets</h3>
+          <p>Stop hunting for that one Excel file with the macro someone wrote in 2014. One purpose-built tool per job, always up to date, in your browser.</p>
+        </div>
+        <div class="why-item">
+          <div class="num">3</div>
+          <h3>Works at the bench</h3>
+          <p>Everything is mobile-friendly and free with no sign-up, so you can run a calculation with gloves on, next to the reactor, when you need it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides -->
+  <section id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>From the blog</h2>
+        <p>Practical guides for bioprocess engineers — theory when you need it, worked examples always.</p>
+      </div>
+      <div class="guides-grid">
+        <a class="guide-card" href="#subscribe">
+          <div class="guide-banner g1">💨</div>
+          <div class="guide-body">
+            <span class="kicker">Mass transfer</span>
+            <h3>How to calculate kLa for any bioreactor</h3>
+            <p>A step-by-step walkthrough of gassing-out and steady-state methods, plus when correlations are good enough.</p>
+          </div>
+        </a>
+        <a class="guide-card" href="#subscribe">
+          <div class="guide-banner g2">🧫</div>
+          <div class="guide-body">
+            <span class="kicker">Fermentation</span>
+            <h3>Seven fed-batch feeding strategies compared</h3>
+            <p>Exponential, linear, DO-stat, pH-stat and more — what each one optimizes for and how to pick between them.</p>
+          </div>
+        </a>
+        <a class="guide-card" href="#subscribe">
+          <div class="guide-banner g3">📐</div>
+          <div class="guide-body">
+            <span class="kicker">Fundamentals</span>
+            <h3>Bioprocess formulas cheat sheet</h3>
+            <p>µmax, doubling time, yield coefficients, and growth kinetics — the equations you reach for every week, in one place.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscribe -->
+  <section class="subscribe" id="subscribe">
+    <div class="wrap subscribe-inner">
+      <h2>New tools land regularly. Don't miss them.</h2>
+      <p>Join the newsletter for new calculators, in-depth guides, and vendor-neutral equipment reviews — straight to your inbox, about once a month.</p>
+      <form class="sub-form" id="subForm" novalidate>
+        <input type="email" id="subEmail" placeholder="you@lab.com" aria-label="Email address" required>
+        <button class="btn btn-primary" type="submit">Subscribe free</button>
+      </form>
+      <div class="sub-msg" id="subMsg" role="status"></div>
+      <p class="sub-note">No spam, ever. Unsubscribe with one click.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top"><span class="logo-mark">⚗</span> BioProcess Tools</a>
+    <div class="foot-links">
+      <a href="#tools">Tools</a>
+      <a href="#why">Why us</a>
+      <a href="#guides">Guides</a>
+      <a href="#subscribe">Subscribe</a>
+    </div>
+    <p>© 2026 BioProcess Tools · Free tools for fermentation &amp; cell culture engineers</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Quick dilution calculator: C1V1 = C2V2, solves whichever field is blank
+  const qcIds = ['c1', 'v1', 'c2', 'v2'];
+  const qcResult = document.getElementById('qcResult');
+  function solveDilution() {
+    const vals = qcIds.map(id => {
+      const raw = document.getElementById(id).value.trim();
+      return raw === '' ? null : parseFloat(raw);
+    });
+    const blanks = vals.map((v, i) => (v === null ? i : -1)).filter(i => i !== -1);
+    if (blanks.length !== 1) {
+      qcResult.innerHTML = 'Fill in any three values — the fourth is computed automatically.';
+      return;
+    }
+    if (vals.some(v => v !== null && (isNaN(v) || v < 0))) {
+      qcResult.innerHTML = 'Values must be non-negative numbers.';
+      return;
+    }
+    const [c1, v1, c2, v2] = vals;
+    const names = ['Stock concentration (C₁)', 'Stock volume (V₁)', 'Final concentration (C₂)', 'Final volume (V₂)'];
+    let result;
+    switch (blanks[0]) {
+      case 0: result = v1 === 0 ? null : (c2 * v2) / v1; break;
+      case 1: result = c1 === 0 ? null : (c2 * v2) / c1; break;
+      case 2: result = v2 === 0 ? null : (c1 * v1) / v2; break;
+      case 3: result = c2 === 0 ? null : (c1 * v1) / c2; break;
+    }
+    if (result === null || !isFinite(result)) {
+      qcResult.innerHTML = 'Cannot solve — check for a zero in the denominator.';
+      return;
+    }
+    const rounded = result >= 100 ? result.toFixed(1) : result.toPrecision(4);
+    qcResult.innerHTML = names[blanks[0]] + ' = <strong>' + rounded + '</strong>' +
+      (blanks[0] === 1 ? ' — dilute this amount of stock up to the final volume.' : '');
+  }
+  qcIds.forEach(id => document.getElementById(id).addEventListener('input', solveDilution));
+
+  // Subscribe form (client-side demo — wire up to your email service to go live)
+  const subForm = document.getElementById('subForm');
+  const subEmail = document.getElementById('subEmail');
+  const subMsg = document.getElementById('subMsg');
+  subForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = subEmail.value.trim();
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    if (!valid) {
+      subMsg.textContent = 'Please enter a valid email address.';
+      subMsg.className = 'sub-msg err';
+      return;
+    }
+    subMsg.textContent = '🎉 You\'re on the list! Watch your inbox for the next issue.';
+    subMsg.className = 'sub-msg ok';
+    subForm.reset();
+  });
+</script>
+
+</body>
+</html>
